@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Climático</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .chart-box {
+      background: white;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Dashboard Climático</h1>
+
+  <div class="container">
+
+    <div class="chart-box">
+      <h2>Gráfico de Linhas (Horário)</h2>
+      <canvas id="linhaChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h2>Gráfico de Barras (Mensal)</h2>
+      <canvas id="barraChart"></canvas>
+    </div>
+
+  </div>
+
+  <script>
+    // Dados gráfico de linhas
+    let horarios = ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
+    let temperaturas = [30, 29, 28, 25, 22, 23];
+    let umidades = [80, 82, 80, 85, 80, 83];
+
+    let linhaChart = new Chart(document.getElementById('linhaChart'), {
+      type: 'line',
+      data: {
+        labels: horarios,
+        datasets: [
+          {
+            label: 'Temperatura (°C)',
+            data: temperaturas,
+            borderWidth: 2,
+            tension: 0.3
+          },
+          {
+            label: 'Umidade (%)',
+            data: umidades,
+            borderWidth: 2,
+            tension: 0.3
+          }
+        ]
+      }
+    });
+
+    // Dados gráfico de barras
+    let meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"];
+    let tempMedia = [22, 24, 27, 23, 20, 18];
+    let umidadeMedia = [90, 89, 93, 87, 88, 82];
+
+    const barraChart = new Chart(document.getElementById('barraChart'), {
+      type: 'bar',
+      data: {
+        labels: meses,
+        datasets: [
+          {
+            label: 'Temperatura Média (°C)',
+            data: tempMedia,
+            borderWidth: 1
+          },
+          {
+            label: 'Umidade Média (%)',
+            data: umidadeMedia,
+            borderWidth: 1
+          }
+        ]
+      }
+    });
+  </script>
+
+</body>
+</html>
